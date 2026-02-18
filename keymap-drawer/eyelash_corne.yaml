@@ -104,7 +104,7 @@ layers:
   - F2
   - F3
   - F4
-  - HOME
+  - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - Gui+H
   - Gui+J
@@ -117,7 +117,7 @@ layers:
   - F6
   - F7
   - F8
-  - PgUp
+  - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
@@ -132,7 +132,7 @@ layers:
   - F10
   - F11
   - F12
-  - PgDn
+  - PRINTSCREEN
   - RGB TOG
   - {t: '$$mdi:transfer$$', type: trans}
   - Gui+1

@@ -66,25 +66,31 @@
         bootloader_left {
             bindings = <&bootloader>;
             key-positions = <0 28>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         bootloader_right {
             bindings = <&bootloader>;
             key-positions = <12 41>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         reset_left {
             bindings = <&sys_reset>;
             key-positions = <42 0>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         reset_right {
             bindings = <&sys_reset>;
             key-positions = <47 12>;
-            layers = <0>;
+            layers = <0 1>;
+        };
+
+        toggle_mac {
+            bindings = <&tog 1>;
+            key-positions = <28 41>;
+            layers = <0 1>;
         };
     };
 
@@ -92,12 +98,24 @@
         compatible = "zmk,keymap";
 
         type_layer {
-            display-name = "TYPE";
+            display-name = "LINUX";
             bindings = <
 &kp TAB         &kp GRAVE       &kp COMMA  &kp PERIOD          &kp P  &kp Y                                   &kp UP                &kp F      &kp G       &kp C            &kp R  &kp L  &kp BACKSPACE
 &kp ESCAPE      &kp A           &kp O      &kp E               &kp U  &kp I                         &kp LEFT  &mkp LCLK  &kp RIGHT  &kp D      &kp H       &kp T            &kp N  &kp S  &kp SLASH
 &kp LEFT_SHIFT  &kp APOSTROPHE  &kp Q      &kp J               &kp K  &kp X           &kp C_MUTE              &kp DOWN              &kp B      &kp M       &kp W            &kp V  &kp Z  &kp RIGHT_SHIFT
-                                           &mt LCTRL CAPSLOCK  &mo 1  &mt LGUI ENTER                                                &kp SPACE  &lt 2 SEMI  &mt RALT DELETE
+                                           &mt LCTRL CAPSLOCK  &mo 2  &mt LGUI ENTER                                                &kp SPACE  &lt 3 SEMI  &mt RALT DELETE
+            >;
+
+            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
+        };
+
+        mac_layer {
+            display-name = "MAC";
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans                          &trans          &trans  &trans      &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans                  &trans          &trans  &trans      &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans                                          &trans  &lt 4 SEMI  &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
@@ -127,6 +145,18 @@
             sensor-bindings = <&rgb_encoder>;
         };
 
+        mac_nav_layer {
+            display-name = "MAC NAV";
+            bindings = <
+&trans  &kp F1  &kp F2   &kp F3   &kp F4   &trans                                      &trans          &kp LA(H)         &kp LA(J)         &kp LA(K)         &kp LA(L)         &trans            &trans
+&trans  &kp F5  &kp F6   &kp F7   &kp F8   &trans                              &trans  &trans  &trans  &kp LEFT          &kp DOWN          &kp UP            &kp RIGHT         &trans            &trans
+&trans  &kp F9  &kp F10  &kp F11  &kp F12  &kp PRINTSCREEN  &rgb_ug RGB_TOG            &trans          &kp LA(NUMBER_1)  &kp LA(NUMBER_2)  &kp LA(NUMBER_3)  &kp LA(NUMBER_4)  &kp LA(NUMBER_5)  &kp LA(NUMBER_6)
+                         &trans   &trans   &trans                                                      &trans            &trans            &trans
+            >;
+
+            sensor-bindings = <&rgb_encoder>;
+        };
+
         bt_layer {
             bindings = <
 &trans      &trans        &trans        &trans        &trans        &trans                          &trans          &trans  &kp N7  &kp N8  &kp N9  &trans  &trans
@@ -143,8 +173,13 @@
         compatible = "zmk,conditional-layers";
 
         bt_activate {
-            if-layers = <1 2>;
-            then-layer = <3>;
+            if-layers = <2 3>;
+            then-layer = <5>;
+        };
+
+        bt_activate_mac {
+            if-layers = <2 4>;
+            then-layer = <5>;
         };
     };
 };
